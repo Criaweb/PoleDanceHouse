@@ -1,0 +1,483 @@
+/* ============================================
+   Pole Dance House — Aulas, Horários & Planos
+   ============================================ */
+
+.container--wide {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+/* Efeito descendo a barra / revelando ao rolar */
+.scroll-drop {
+    opacity: 0;
+    transform: translateY(-24px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-drop.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header */
+.services-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(232, 159, 164, 0.28);
+}
+
+.back-link {
+    align-self: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 0.55rem 1rem;
+    background: rgba(28, 19, 21, 0.85);
+    border: 1px solid rgba(232, 159, 164, 0.4);
+    border-radius: 999px;
+    color: var(--pink-light);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    transition: all 0.25s ease;
+}
+
+.back-link:hover {
+    background: var(--red-base);
+    border-color: var(--pink-base);
+    color: var(--pure-white);
+}
+
+.line-top {
+    width: 64px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--red-base), var(--pink-base), var(--red-base));
+    margin-bottom: 1rem;
+}
+
+.services-header h1,
+.plans-header h2,
+.service-body h2,
+.plan-card h3,
+.partners-info h3 {
+    font-family: var(--font-title);
+    color: var(--pure-white);
+    letter-spacing: 1px;
+}
+
+.services-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+    text-shadow: 0 2px 14px rgba(158, 18, 24, 0.45);
+}
+
+.services-header .tagline {
+    max-width: 36rem;
+    color: var(--pink-light);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Cards de Aulas */
+.services {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.service {
+    display: flex;
+    background: rgba(28, 19, 21, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(232, 159, 164, 0.32);
+    border-left: 4px solid var(--pink-base);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink-light);
+    box-shadow: 0 16px 34px rgba(158, 18, 24, 0.32);
+}
+
+.service--highlight {
+    border-left-color: var(--red-light);
+    background: linear-gradient(145deg, rgba(44, 18, 22, 0.92), rgba(24, 15, 17, 0.92));
+}
+
+.service-media {
+    position: relative;
+    width: 310px;
+    min-height: 250px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.highlight-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    background: linear-gradient(135deg, var(--red-base), var(--red-dark));
+    color: var(--pure-white);
+    border: 1px solid var(--pink-base);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+}
+
+.service-body {
+    flex: 1;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+    text-align: left;
+}
+
+.service-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.service-body h2 {
+    font-size: 1.3rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--pink-light);
+    background: rgba(158, 18, 24, 0.28);
+    border: 1px solid rgba(232, 159, 164, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.badge--pink {
+    color: var(--bg-dark);
+    background: var(--pink-base);
+    border-color: var(--pink-light);
+}
+
+.service-body p {
+    color: var(--neutral-gray);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.schedule-box {
+    background: rgba(18, 13, 14, 0.75);
+    border: 1px solid rgba(232, 159, 164, 0.22);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    color: var(--pink-light);
+}
+
+.schedule-box strong {
+    color: var(--pure-white);
+}
+
+/* Botões */
+.quote-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(34, 26, 28, 0.95);
+    color: var(--pink-light);
+    border: 1px solid var(--pink-base);
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.quote-btn:hover {
+    background: linear-gradient(135deg, var(--red-base), var(--red-dark));
+    color: var(--pure-white);
+    border-color: var(--pink-light);
+    transform: translateY(-2px);
+}
+
+.quote-btn--highlight {
+    background: linear-gradient(135deg, var(--red-base), var(--red-dark));
+    color: var(--pure-white);
+    border-color: var(--pink-base);
+}
+
+.quote-btn--highlight:hover {
+    background: linear-gradient(135deg, var(--red-light), var(--red-base));
+}
+
+/* Seção de Planos & Convênios */
+.plans-section {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(232, 159, 164, 0.28);
+}
+
+.plans-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plans-header h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.plans-header p {
+    color: var(--pink-light);
+    font-size: 0.95rem;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.plan-card {
+    position: relative;
+    background: rgba(28, 19, 21, 0.88);
+    border: 1px solid rgba(232, 159, 164, 0.32);
+    border-radius: 18px;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    text-align: left;
+}
+
+.plan-card--featured {
+    border-color: var(--pink-base);
+    background: linear-gradient(160deg, rgba(66, 17, 22, 0.72), rgba(28, 19, 21, 0.94));
+}
+
+.plan-tag {
+    align-self: flex-start;
+    background: var(--pink-base);
+    color: var(--bg-dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.plan-card h3 {
+    font-size: 1.2rem;
+}
+
+.plan-card p {
+    color: var(--neutral-gray);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.plan-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    color: var(--pink-light);
+    font-size: 0.88rem;
+}
+
+.plan-card ul li::before {
+    content: "✦ ";
+    color: var(--pink-base);
+}
+
+/* Bloco TotalPass & Wellhub */
+.partners-box {
+    background: linear-gradient(135deg, rgba(158, 18, 24, 0.28), rgba(28, 19, 21, 0.94));
+    border: 1px solid var(--pink-base);
+    border-radius: 18px;
+    padding: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-align: left;
+}
+
+.partners-info {
+    max-width: 440px;
+}
+
+.partners-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.partners-info p {
+    color: var(--neutral-gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.partners-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.partner-tag {
+    background: var(--bg-dark);
+    color: var(--pink-light);
+    border: 1px solid var(--pink-base);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+}
+
+/* Carrossel */
+.carousel-container {
+    min-height: 250px;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(18, 13, 14, 0.78);
+    color: var(--pink-light);
+    border: 1px solid rgba(232, 159, 164, 0.5);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.carousel-btn:hover {
+    background: var(--red-base);
+    color: var(--pure-white);
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+/* Modal de Foto */
+.clickable-img {
+    cursor: zoom-in;
+}
+
+.image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 7, 8, 0.9);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.image-modal.open {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 92%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 2px solid var(--pink-base);
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    color: var(--pink-light);
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .service {
+        flex-direction: column;
+        border-left: 4px solid var(--pink-base);
+    }
+
+    .service-media {
+        width: 100%;
+        height: 210px;
+        min-height: 210px;
+    }
+
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quote-btn {
+        width: 100%;
+    }
+}
